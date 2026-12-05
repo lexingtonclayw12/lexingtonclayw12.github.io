@@ -1,0 +1,8 @@
+{
+  "license": "Pexels License: https://www.pexels.com/license/",
+  "notes": "Both photos are illustrative stock imagery for an owner-review concept. They are not photographs of The Home Place's actual furniture or current inventory. Attribution is not required by the Pexels License; source IDs are retained for provenance.",
+  "assets": [
+    {"file":"assets/hero-furniture.jpeg","source":"https://images.pexels.com/photos/18337478/pexels-photo-18337478.jpeg?auto=compress&cs=tinysrgb&w=1800","source_id":"Pexels photo 18337478","photographer":"Not present in retained image metadata"},
+    {"file":"assets/gallery-antique-room.jpeg","source":"https://images.pexels.com/photos/6826759/pexels-photo-6826759.jpeg?auto=compress&cs=tinysrgb&w=1400","source_id":"Pexels photo 6826759","photographer":"Not present in retained image metadata"}
+  ]
+}
