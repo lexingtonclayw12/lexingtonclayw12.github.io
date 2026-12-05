@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 900" width="760" height="900" role="img" aria-labelledby="title desc">
+  <title id="title">Illustrated garden bloom</title>
+  <desc id="desc">An original floral illustration in soft rose, cream, and leaf-green tones. It is concept art, not an arrangement for sale.</desc>
+  <defs>
+    <radialGradient id="field" cx="48%" cy="43%" r="65%"><stop offset="0" stop-color="#fff8ed"/><stop offset=".68" stop-color="#e7ede1"/><stop offset="1" stop-color="#dce7d8"/></radialGradient>
+    <linearGradient id="petal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d8ca"/><stop offset=".55" stop-color="#d9907e"/><stop offset="1" stop-color="#b76355"/></linearGradient>
+    <linearGradient id="petalLight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1df"/><stop offset="1" stop-color="#edb39e"/></linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9bb489"/><stop offset="1" stop-color="#426f51"/></linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="12"/></filter>
+  </defs>
+  <rect width="760" height="900" fill="url(#field)"/>
+  <circle cx="405" cy="410" r="260" fill="#e9c1a9" opacity=".18" filter="url(#soft)"/>
+  <g fill="none" stroke="#527b5c" stroke-width="2" opacity=".26">
+    <ellipse cx="380" cy="435" rx="275" ry="335" transform="rotate(-16 380 435)"/>
+    <ellipse cx="380" cy="435" rx="232" ry="305" transform="rotate(18 380 435)"/>
+    <path d="M128 755C233 625 410 541 636 520M155 797C309 717 478 682 649 690"/>
+  </g>
+  <g fill="url(#leaf)" stroke="#416e50" stroke-width="2">
+    <path d="M179 600c-4-97 71-170 181-175-20 91-80 166-181 175Z"/>
+    <path d="M185 595c58-56 114-104 174-159" fill="none" stroke="#d9e4d0" stroke-width="3"/>
+    <path d="M557 637c-83-31-119-106-101-208 77 48 126 111 101 208Z"/>
+    <path d="M553 629c-26-72-53-129-92-191" fill="none" stroke="#d9e4d0" stroke-width="3"/>
+    <path d="M296 693c22-79 97-118 197-100-54 69-116 114-197 100Z"/>
+    <path d="M304 689c56-35 111-64 180-91" fill="none" stroke="#d9e4d0" stroke-width="3"/>
+  </g>
+  <path d="M375 744c-12-119 14-212 27-309 11-78 3-127 2-176" fill="none" stroke="#416e50" stroke-width="9" stroke-linecap="round"/>
+  <path d="M400 742c-35-116-94-201-151-270" fill="none" stroke="#71946d" stroke-width="5" stroke-linecap="round"/>
+  <path d="M407 740c44-125 97-217 155-284" fill="none" stroke="#71946d" stroke-width="5" stroke-linecap="round"/>
+  <g transform="translate(405 300)" stroke="#b96d5d" stroke-width="2">
+    <g fill="url(#petal)">
+      <ellipse cy="-106" rx="54" ry="111"/><ellipse cy="-106" rx="54" ry="111" transform="rotate(45)"/><ellipse cy="-106" rx="54" ry="111" transform="rotate(90)"/><ellipse cy="-106" rx="54" ry="111" transform="rotate(135)"/><ellipse cy="-106" rx="54" ry="111" transform="rotate(180)"/><ellipse cy="-106" rx="54" ry="111" transform="rotate(225)"/><ellipse cy="-106" rx="54" ry="111" transform="rotate(270)"/><ellipse cy="-106" rx="54" ry="111" transform="rotate(315)"/>
+    </g>
+    <g fill="url(#petalLight)" stroke="#cf8876">
+      <ellipse cy="-70" rx="38" ry="78"/><ellipse cy="-70" rx="38" ry="78" transform="rotate(60)"/><ellipse cy="-70" rx="38" ry="78" transform="rotate(120)"/><ellipse cy="-70" rx="38" ry="78" transform="rotate(180)"/><ellipse cy="-70" rx="38" ry="78" transform="rotate(240)"/><ellipse cy="-70" rx="38" ry="78" transform="rotate(300)"/>
+    </g>
+    <circle r="43" fill="#d8a65b" stroke="#9b7541"/>
+    <circle r="25" fill="#e9c780" stroke="none"/>
+    <g fill="#765c33" stroke="none"><circle cx="-9" cy="-4" r="3"/><circle cx="6" cy="-12" r="3"/><circle cx="15" cy="3" r="3"/><circle cx="-1" cy="11" r="3"/><circle cx="-16" cy="7" r="3"/><circle cx="1" cy="-1" r="3"/></g>
+  </g>
+  <g transform="translate(538 470) scale(.44)">
+    <g fill="url(#petalLight)" stroke="#c78370" stroke-width="4"><ellipse cy="-75" rx="42" ry="81"/><ellipse cy="-75" rx="42" ry="81" transform="rotate(60)"/><ellipse cy="-75" rx="42" ry="81" transform="rotate(120)"/><ellipse cy="-75" rx="42" ry="81" transform="rotate(180)"/><ellipse cy="-75" rx="42" ry="81" transform="rotate(240)"/><ellipse cy="-75" rx="42" ry="81" transform="rotate(300)"/></g>
+    <circle r="28" fill="#d9ad64" stroke="#9b7541" stroke-width="3"/>
+  </g>
+  <g fill="#f3d8ad" opacity=".92">
+    <circle cx="210" cy="235" r="5"/><circle cx="570" cy="210" r="4"/><circle cx="590" cy="720" r="5"/><circle cx="137" cy="419" r="4"/><circle cx="277" cy="135" r="3"/><circle cx="639" cy="398" r="3"/>
+  </g>
+</svg>
