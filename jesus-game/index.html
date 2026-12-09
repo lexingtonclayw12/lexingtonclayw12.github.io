@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10191b"><meta name="description" content="Walk the roads of Galilee. Meet its people and experience stories of compassion, courage, and wonder in an interactive narrative adventure.">
+<title>The Way — A Journey Through Galilee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game-shell" aria-label="The Way game">
+  <div id="world" role="img" aria-label="Three-dimensional Galilee game world"></div>
+  <div class="load-notice" id="loadNotice"><span class="load-star">✳</span><strong>THE WAY</strong><small id="loadMessage">PREPARING THE JOURNEY…</small></div>
+  <div class="film-grain"></div>
+  <header class="topbar"><a class="brand" href="#" aria-label="The Way home"><span class="brand-mark">✳</span><span>THE WAY<small>A JOURNEY THROUGH GALILEE</small></span></a><div class="top-actions"><div class="chapter-chip"><i></i><span id="chapterName">THE SHORE OF GALILEE</span></div><button id="soundBtn" class="icon-btn" aria-label="Toggle ambient sound" title="Toggle ambient sound">♫</button><button id="helpBtn" class="icon-btn" aria-label="Show controls">?</button></div></header>
+  <section class="quest-card" aria-live="polite"><div class="eyebrow">YOUR JOURNEY <span id="questCount">01 / 05</span></div><h1 id="questTitle">A wedding in Cana</h1><p id="questText">The celebration is underway, but the hosts have run out of wine.</p><div class="quest-progress"><span id="questProgress"></span></div><div class="objective"><span class="objective-dot"></span><span id="objectiveText">Speak with the steward</span></div></section>
+  <aside class="story-card" id="storyCard"><div class="story-kicker"><span class="story-line"></span><span id="storySpeaker">A WOMAN OF CANA</span></div><p id="storyText">“They have no more wine.”</p><button id="continueBtn">CONTINUE <span>↗</span></button></aside>
+  <div class="location-label" id="locationLabel"><span>◉</span> CANA · GALILEE</div>
+  <div class="bottom-ui"><div class="hint-pill" id="hintPill"><kbd>E</kbd><span>Speak</span></div><div class="journey-dots" aria-label="Story progress"><span class="active"></span><span></span><span></span><span></span><span></span></div><div class="controls-hint"><span>W A S D</span> MOVE <b>·</b> <span>E</span> INTERACT</div></div>
+  <div class="touch-controls" aria-label="Touch controls"><button data-move="up">↑</button><div><button data-move="left">←</button><button data-move="down">↓</button><button data-move="right">→</button></div><button class="touch-interact" id="touchInteract">TALK</button></div>
+  <div class="modal" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle"><div class="modal-card"><button id="closeHelp" class="modal-close" aria-label="Close">×</button><div class="eyebrow">A QUIET ADVENTURE</div><h2 id="helpTitle">Walk the way.</h2><p>Explore familiar stories from the Gospels through the people who lived them. Take your time. Listen, help, and discover what happens next.</p><div class="key-row"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrow keys</span><small>MOVE</small></div><div class="key-row"><span><kbd>E</kbd> near a person or object</span><small>INTERACT</small></div><div class="key-row"><span>Drag the scene to turn the camera</span><small>LOOK</small></div><div class="key-row"><span>Touch arrows and TALK</span><small>MOBILE</small></div><button class="start-btn" id="startBtn">RETURN TO THE JOURNEY <span>→</span></button><div class="modal-note">A fictional interactive retelling inspired by Gospel stories.</div></div></div>
+  <div class="toast" id="toast" role="status"></div>
+</main>
+<script type="module" src="game3d.js"></script>
+</body></html>
