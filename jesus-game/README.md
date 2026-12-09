@@ -4,12 +4,14 @@ A browser-based 3D adventure inspired by stories from the Gospels. Three.js is l
 
 ## Play
 
-Open `index.html` in a modern desktop or mobile browser. No build step or server is required.
+Open the deployed GitHub Pages URL in a modern desktop or mobile browser. The game loads its Three.js engine and custom model module over HTTPS, so opening the HTML directly from disk may be blocked by browser security.
 
 - Move with **WASD** or the **arrow keys**.
 - Press **E** near a character to talk. Press **E** again or choose **Continue** to advance.
 - Drag the scene with your mouse or finger to rotate the third-person camera. Use the mouse wheel to adjust the view.
 - On touchscreens, use the on-screen arrows and **Talk** button.
 - Use **?** for the controls and **♫** for ambient tones.
+
+The game includes custom procedural 3D models for characters, layered garments, facial features, amphorae, woven baskets, fishing boats, stone houses, olive trees, and palms.
 
 Five encounters: Cana, the Sea of Galilee, the hillside, the storm, and Bethany. The dialogue is a fictional interactive retelling inspired by Gospel stories.
