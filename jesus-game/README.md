@@ -1,0 +1,15 @@
+# The Way — A Journey Through Galilee
+
+A browser-based 3D adventure inspired by stories from the Gospels. Three.js is loaded from jsDelivr, so an internet connection is needed.
+
+## Play
+
+Open `index.html` in a modern desktop or mobile browser. No build step or server is required.
+
+- Move with **WASD** or the **arrow keys**.
+- Press **E** near a character to talk. Press **E** again or choose **Continue** to advance.
+- Drag the scene with your mouse or finger to rotate the third-person camera. Use the mouse wheel to adjust the view.
+- On touchscreens, use the on-screen arrows and **Talk** button.
+- Use **?** for the controls and **♫** for ambient tones.
+
+Five encounters: Cana, the Sea of Galilee, the hillside, the storm, and Bethany. The dialogue is a fictional interactive retelling inspired by Gospel stories.
