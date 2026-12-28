@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#192526">
+<title>The Way | Character Studio</title>
+<link rel="stylesheet" href="cast.css">
+</head>
+<body>
+<main class="studio">
+  <header class="studio-header">
+    <a class="wordmark" href="./"><span>✳</span> THE WAY</a>
+    <a class="back" href="./">← Return to game</a>
+  </header>
+  <section class="layout">
+    <aside class="sidebar">
+      <p class="eyebrow">Character studio</p>
+      <h1>People of Galilee</h1>
+      <p class="intro">Explore the figures, clothing and details used in the adventure.</p>
+      <div class="cast-list" id="castList" aria-label="Select a character"></div>
+    </aside>
+    <section class="stage" aria-label="Interactive 3D character viewer">
+      <div id="viewport"></div>
+      <div class="stage-caption"><span class="eyebrow" id="role">Playable character</span><h2 id="name">Jesus</h2><p id="description">A warm olive complexion, dark wavy hair, a woven tunic and a blue mantle.</p></div>
+      <div class="stage-controls">
+        <div class="views" aria-label="Camera views">
+          <button data-view="full" aria-pressed="true">Full figure</button>
+          <button data-view="face" aria-pressed="false">Face</button>
+          <button data-view="cloth" aria-pressed="false">Clothing</button>
+        </div>
+        <button id="rotate" aria-pressed="false">Auto rotate</button>
+      </div>
+      <p class="tip">Drag to rotate · Scroll or pinch to zoom</p>
+      <p class="error" id="error" hidden>WebGL could not start in this browser. Try a browser with 3D graphics enabled.</p>
+    </section>
+  </section>
+</main>
+<script type="module" src="cast.js?v=character-2"></script>
+</body>
+</html>
