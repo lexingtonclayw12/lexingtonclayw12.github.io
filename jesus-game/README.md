@@ -1,18 +1,21 @@
 # The Way — A Journey Through Galilee
 
-A browser-based 3D adventure inspired by stories from the Gospels. Three.js is bundled with the game under its MIT license.
+A cinematic, browser-based 3D narrative adventure inspired by Gospel stories. Three.js is bundled under its MIT license.
 
 ## Play
 
-Open the deployed GitHub Pages URL in a modern desktop or mobile browser. The game loads JavaScript modules, so opening the HTML directly from disk may be blocked by browser security.
+Serve this folder over HTTP or use the deployed site. JavaScript modules require an HTTP server.
 
-- Move with **WASD** or the **arrow keys**.
-- Press **E** near a character to talk. Press **E** again or choose **Continue** to advance.
-- Drag the scene with your mouse or finger to rotate the third-person camera. Use the mouse wheel to adjust the view.
-- On touchscreens, use the on-screen arrows and **Talk** button.
-- Use **?** for the controls and **♫** for ambient tones.
-- Open **Cast** to inspect each character in 3D. Rotate the figure and switch between face, clothing and full figure views.
+- **WASD / arrow keys** move. Hold **Shift** to move faster.
+- **E / Space** interacts with the marked person or object. Advance dialogue with the same key or the on-screen button.
+- **Drag** to rotate the camera and use the **mouse wheel** to change distance.
+- On touch devices, use the directional buttons and **Talk**.
+- Follow the gold ring and label through all six moments in each of five stories. Travel to the next chapter after the ending.
+- **Journal** opens unlocked stories. Progress is saved in the browser when local storage is available.
+- **Cast** opens the rotatable character viewer. **?** shows controls and **♫** toggles ambient tones.
 
-The characters use sculpted facial planes, shaped eyes and lips, textured hair and beards, articulated limbs, and layered garments with woven textures and modeled folds. The game also includes custom models of amphorae, baskets, boats, houses, and trees. The figures are artistic interpretations of people from the region and period.
+## Rendering
 
-Five encounters: Cana, the Sea of Galilee, the hillside, the storm, and Bethany. The dialogue is a fictional interactive retelling inspired by Gospel stories.
+Each chapter has its own environment, time of day, interactions, and staged events. The renderer uses procedural surface maps, instanced stone paving, timber gates, atmospheric sky and light shafts, a mirrored lake reflection, animated water, and depth-aware lens blur. The storm clears during the corresponding scene.
+
+The characters and dialogue are artistic interpretations. The game is an interactive retelling inspired by the Gospel accounts.
