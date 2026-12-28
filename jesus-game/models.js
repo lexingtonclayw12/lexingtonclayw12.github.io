@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three/three.module.min.js';
-import {photoSurface} from './surfaces.js?v=cinema-3';
+import {photoSurface} from './surfaces.js?v=cinema-4';
 
 const colorMat=(color,roughness=.84,options={})=>new THREE.MeshStandardMaterial({color,roughness,...options});
 const tex=(canvas,repeat=1)=>{const t=new THREE.CanvasTexture(canvas);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(repeat,repeat);t.anisotropy=8;return t};

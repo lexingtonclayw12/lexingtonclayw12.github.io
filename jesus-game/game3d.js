@@ -1,8 +1,8 @@
 import * as T from './vendor/three/three.module.min.js';
-import {makeCharacter} from './characters.js?v=character-2';
-import {stories} from './stories.js?v=cinema-3';
-import {buildWorld} from './world.js?v=cinema-3';
-import {createCinema} from './cinema.js?v=cinema-3';
+import {makeCharacter} from './characters.js?v=cinema-4';
+import {stories} from './stories.js?v=cinema-4';
+import {buildWorld} from './world.js?v=cinema-4';
+import {createCinema} from './cinema.js?v=cinema-4';
 const $=s=>document.querySelector(s), V=(x,y,z)=>new T.Vector3(x,y,z);
 const notice=$('#loadNotice');
 let renderer;
@@ -63,7 +63,7 @@ function loadChapter(index,at=0){
  $('#cinematic').classList.remove('playing');uiLabels.replaceChildren();labels=[];targets={};cast={};world=null;chapter=index;beatIndex=at;dialog=null;transition=null;ending=false;actionTime=0;lastAction='';storm=index===3?1:0;yaw=0;pitch=.17;
  const q=stories[index];cinema.setLook(q.look);cinema.water.visible=index===1||index===3;
  world=buildWorld(scene,q,index);
- player=makeCharacter('Jesus',true);scene.add(player);player.position.set(q.start[0],0,q.start[1]);
+ player=makeCharacter('Jesus',true);scene.add(player);player.position.set(q.start[0],0,q.start[1]);player.rotation.y=Math.PI;
  for(let i=0;i<q.cast.length;i++){const [name,x,z]=q.cast[i],c=makeCharacter(name,false,index*3+i);c.position.set(x,0,z);c.rotation.y=Math.atan2(-x,4-z);scene.add(c);cast[name]=c;target(name,V(x,0,z),'person',c)}
  for(const [name,obj] of Object.entries(world.props)){
   if(name==='Crowd')continue;
@@ -154,7 +154,7 @@ function animate(dt,t){
   if(actionTime===0){if(lastAction==='miracle'&&world.props.Jars?.userData.wine)world.props.Jars.userData.wine.material.color.set(0x682537);finishScene()}
  }
  rain.visible=storm>.08;updateRain(t);
- let aim=player.position.clone().add(V(-Math.sin(yaw)*.65,1.55,-Math.cos(yaw)*.65)),pos=player.position.clone().add(V(Math.sin(yaw)*distance,2.45+pitch*4,Math.cos(yaw)*distance));
+ let aim=player.position.clone().add(V(-Math.sin(yaw)*.65,1.95,-Math.cos(yaw)*.65)),pos=player.position.clone().add(V(Math.sin(yaw)*distance,2.12+pitch*3,Math.cos(yaw)*distance));
  if(dialog&&dialog.beat){const tar=targets[dialog.beat.target],p=tar.pos.clone(),shot=dialog.beat.shot;
  if(tar.type==='person'){const delta=player.position.clone().sub(p);delta.y=0;if(delta.length()<.5)delta.set(0,0,1);delta.normalize();const side=V(delta.z,0,-delta.x);pos=p.clone().addScaledVector(delta,2.6).addScaledVector(side,1.15);pos.y=1.85;aim=p.clone().add(V(0,1.85,0));}
  else{pos=p.clone().add(V(2.1,2.5,3.3));aim=p.clone().add(V(0,.8,0));}
@@ -169,4 +169,4 @@ function animate(dt,t){
 }
 function tick(){requestAnimationFrame(tick);const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;animate(dt,t);cinema.render(t,frame++,camera.position.distanceTo(focusPos),storm,chapter===3?1:0)}
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);cinema.resize()});
-loadChapter(chapter,beatIndex);camPos.copy(camera.position);camAim.copy(player.position).add(V(0,1.55,-.65));notice.remove();if(ending)showEnd();else openModal('helpModal');tick();
+loadChapter(chapter,beatIndex);camPos.copy(camera.position);camAim.copy(player.position).add(V(0,1.95,-.65));notice.remove();if(ending)showEnd();else openModal('helpModal');tick();

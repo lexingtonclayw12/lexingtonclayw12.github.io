@@ -98,7 +98,7 @@ function garment(parent,seed,base,wrapColor,style){const cloth=material('cloth',
  if(style==='jesus'||style==='shawl'){const mantle=material('cloth',wrapColor);const cape=surface(58,35,(u,v)=>{const a=mix(Math.PI*.40,Math.PI*1.60,u),bottom=mix(1.02,.68,Math.pow(Math.sin(Math.PI*u),2)),y=mix(bottom,2.10,v),extra=.028+(1-v)*.040+.012*Math.sin(a*12+v*3);return clothPoint(a,y,seed,extra)});mesh(parent,cape,mantle);
   // A broad wool wrap crosses one shoulder and falls across the chest.
   const curve=new THREE.CatmullRomCurve3([V(-.27,1.36,.185),V(-.16,1.59,.24),V(.03,1.83,.255),V(.23,2.035,.14),V(.27,2.085,-.05),V(.13,1.91,-.22),V(-.15,1.55,-.23),V(-.28,1.25,-.12)]);
-  const ribbon=(u,v)=>{const p=curve.getPoint(v),t=curve.getTangent(v),normal=V(p.x*.7,.10,p.z*3).normalize(),side=new THREE.Vector3().crossVectors(t,normal).normalize();const width=.18+.045*Math.sin(Math.PI*v);p.addScaledVector(side,(u-.5)*width*2);p.addScaledVector(normal,.012*Math.cos(u*TAU*3+v*4));return p};
+  const ribbon=(u,v)=>{const p=curve.getPoint(v),t=curve.getTangent(v),normal=V(p.x*.7,.10,p.z*3).normalize(),side=new THREE.Vector3().crossVectors(t,normal).normalize();const width=.18+.045*Math.sin(Math.PI*v);p.addScaledVector(side,(u-.5)*width*2);p.addScaledVector(normal,.040+.009*Math.cos(u*TAU*3+v*4));return p};
   mesh(parent,surface(16,64,ribbon),mantle);
   for(const u of [.03,.97]){const pts=[];for(let i=0;i<=45;i++)pts.push(ribbon(u,i/45));line(parent,pts,.0045,edge)}
  }

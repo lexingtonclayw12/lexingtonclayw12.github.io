@@ -1,6 +1,6 @@
 import * as T from './vendor/three/three.module.min.js';
-import * as Models from './models.js?v=cinema-3';
-import {photoSurface} from './surfaces.js?v=cinema-3';
+import * as Models from './models.js?v=cinema-4';
+import {photoSurface} from './surfaces.js?v=cinema-4';
 const V=(x,y,z)=>new T.Vector3(x,y,z);
 let seed=1;const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
 const clamp=(x)=>Math.max(0,Math.min(255,x));
@@ -10,7 +10,7 @@ function materials(){if(mats)return mats;seed=312;const stone=photoSurface('lime
  const make=(t,scale,opts={})=>std('#ffffff',{map:t.map,bumpMap:t.bump,bumpScale:scale,...opts});
  const ground=make(earth,.14);
  // Separate repeats for blocks and ground.
- mats={stone:make(stone,.085),pavers:['#fff2d9','#e1d4bc','#c8c2ae','#e9dbbe'].map(c=>make(stone,.09,{color:c})),ground,wood:make(wood,.08),iron:std('#51483a',{metalness:.65,roughness:.49}),dark:std('#332a20'),leaf:std('#596a45'),linen:std('#c8b388',{side:T.DoubleSide}),gold:std('#b99153',{metalness:.5,roughness:.5})};return mats;
+ mats={stone:make(stone,.085),pavers:['#fff2d9','#e1d4bc','#c8c2ae','#e9dbbe'].map(c=>make(stone,.09,{color:c})),ground,wood:make(wood,.08),iron:std('#51483a',{metalness:.65,roughness:.49}),dark:std('#332a20'),leaf:std('#65744c',{side:T.DoubleSide}),linen:std('#c8b388',{side:T.DoubleSide}),gold:std('#b99153',{metalness:.5,roughness:.5})};return mats;
 }
 function mesh(parent,geo,mat,x=0,y=0,z=0){const m=new T.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
 function box(p,w,h,d,m,x,y,z){return mesh(p,new T.BoxGeometry(w,h,d),m,x,y,z)}
@@ -24,6 +24,7 @@ function path(p,points,width=3){const m=materials(),curve=new T.CatmullRomCurve3
 function gate(p,x,z,angle=0){const m=materials(),g=new T.Group();g.position.set(x,0,z);g.rotation.y=angle;p.add(g);
  for(const side of [-1,1]){for(let r=0;r<9;r++){const b=box(g,1.05+(r%2)*.12,.48,1.15,m.pavers[r%4],side*2.05,.24+r*.49,0);b.rotation.y=(rand()-.5)*.025}box(g,1.24,.22,1.34,m.stone,side*2.05,4.48,0)}
  box(g,5.3,.55,1.25,m.stone,0,4.73,0);
+ for(const side of [-1,1])for(let col=0;col<5;col++)for(let row=0;row<5;row++){const b=box(g,.92,.43,.79,m.pavers[(col+row)%4],side*(2.8+col*.92),.21+row*.44,0);b.rotation.y=(rand()-.5)*.025}
  for(let i=0;i<10;i++){const x0=-1.49+i*.33;box(g,.315,4.25,.19,m.wood,x0,2.12,0)}
  for(const y of [.65,2.15,3.65]){box(g,3.28,.12,.24,m.iron,0,y,.035);for(let j=0;j<10;j++)sphere(g,.045,m.iron,-1.49+j*.33,y,.18,[1,1,.55])}
  const ring=mesh(g,new T.TorusGeometry(.18,.035,9,24),m.iron,.38,1.8,.19);box(g,.12,.24,.08,m.iron,.38,1.97,.16);
@@ -55,16 +56,21 @@ function canopy(p){const m=materials(),g=new T.Group();p.add(g);
  for(let k=0;k<12;k++){const geo=new T.PlaneGeometry(.99,5,4,16),a=geo.attributes.position;for(let i=0;i<a.count;i++){const x=a.getX(i)-5.5+k,y=a.getY(i);a.setXYZ(i,x,3.58+.52*Math.cos(y/5*Math.PI)-.05*Math.cos(x*6),-5.5+y)}geo.computeVertexNormals();mesh(g,geo,k%3===0?std('#b0966e',{side:T.DoubleSide}):m.linen)}
  for(const x of [-5,2,7]){box(g,1.7,.1,.72,m.wood,x,.83,-7);for(const dx of [-.65,.65])box(g,.12,.8,.6,m.wood,x+dx,.4,-7);for(let j=0;j<3;j++){const plate=mesh(g,new T.CylinderGeometry(.16,.11,.04,20),m.stone,x-.5+j*.5,.91,-7)}}
 }
+function grassGeometry(){
+ const pos=[],idx=[];for(let k=0;k<18;k++){const a=k*2.39996,r=.18*Math.sqrt(k/18),x=Math.cos(a)*r,z=Math.sin(a)*r,h=.40+rand()*.42,dx=Math.cos(a)*.19,dz=Math.sin(a)*.19,wx=-Math.sin(a)*.025,wz=Math.cos(a)*.025,j=pos.length/3;
+ pos.push(x-wx,0,z-wz,x+wx,0,z+wz,x+dx*.4-wx*.7,h*.58,z+dz*.4-wz*.7,x+dx*.4+wx*.7,h*.58,z+dz*.4+wz*.7,x+dx,h,z+dz);idx.push(j,j+1,j+2,j+2,j+1,j+3,j+2,j+3,j+4)}
+ const g=new T.BufferGeometry();g.setIndex(idx);g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.computeVertexNormals();return g
+}
 export function buildWorld(scene,story,index){
  seed=113+index*127;const m=materials(),group=new T.Group();scene.add(group);const props={},waterStory=index===1||index===3;
  const land=mesh(group,new T.PlaneGeometry(160,waterStory?65:125),m.ground,0,-.17,waterStory?22.5:0);land.rotation.x=-Math.PI/2;land.castShadow=false;
- hill(group,-48,-47,29,14,24,'#807b60');hill(group,0,-68,38,18,29,'#8b856b');hill(group,48,-53,33,17,26,'#79775e');hill(group,-72,10,30,15,35,'#78775f');
+ hill(group,-65,-82,39,12,29,'#807b60');hill(group,0,-99,48,15,35,'#8b856b');hill(group,65,-85,43,13,32,'#79775e');hill(group,-85,10,30,13,35,'#78775f');
  path(group,[[0,25],[-.6,13],[0,4],[0,-10]],3.2);if(index===0||index===4)path(group,[[-12,5],[-5,3],[0,4],[6,0],[12,-5]],2.2);
  if(index===0||index===4){gate(group,11,-5,-.35);gate(group,-12,-7,.26);for(const a of [[-15,2,1.25,1],[15,-12,1.1,2],[-13,-17,1.1,0]]){const h=Models.createVillageHouse(...a);group.add(h)}}
  else {for(const [x,z,s] of [[-13,4,1.2],[14,-2,1.3],[-18,-12,1.05],[19,12,1.1]])group.add(Models.createOliveTree(x,z,s))}
  for(const [x,z,s] of [[-17,15,1.1],[17,14,1.0],[-23,-13,1.1],[22,-17,1.1],[-19,26,1.15]])group.add(Models.createOliveTree(x,z,s));
- // Small scrub and loose stones are instanced.
- const dummy=new T.Object3D();for(const type of [0,1]){const count=280,geo=type?new T.IcosahedronGeometry(1,0):new T.IcosahedronGeometry(1,1),inst=new T.InstancedMesh(geo,type?m.leaf:m.stone,count);for(let i=0;i<count;i++){let x=(rand()-.5)*72,z=(rand()-.5)*62;if(Math.abs(x)<8&&z>-17&&z<25)x+=x<0?-10:10;const r=type?.12+rand()*.27:.055+rand()*.19;dummy.position.set(x,type?r*.25:-.13,z);dummy.scale.set(r*(.8+rand()),r*(type?1.5:.65),r);dummy.rotation.set(rand()*.25,rand()*6,0);dummy.updateMatrix();inst.setMatrixAt(i,dummy.matrix)}inst.receiveShadow=true;group.add(inst)}
+ // Loose stones and grasses are instanced.
+ const dummy=new T.Object3D();for(const type of [0,1]){const count=280,geo=type?grassGeometry():new T.IcosahedronGeometry(1,1),inst=new T.InstancedMesh(geo,type?m.leaf:m.stone,count);for(let i=0;i<count;i++){let x=(rand()-.5)*72,z=(rand()-.5)*62;if(Math.abs(x)<8&&z>-17&&z<25)x+=x<0?-10:10;const r=type?.32+rand()*.55:.055+rand()*.19;dummy.position.set(x,type?-.16:-.13,z);dummy.scale.set(r*(.8+rand()),r*(type?1.2:.65),r);dummy.rotation.set(rand()*.25,rand()*6,0);dummy.updateMatrix();inst.setMatrixAt(i,dummy.matrix)}inst.receiveShadow=true;group.add(inst)}
  let water=null;
  if(waterStory){water=new T.Group();group.add(water);for(let i=0;i<13;i++){box(group,2.8,.15,.57,m.wood,0,-.025,-8-i*.58);if(i%3===0)for(const s of [-1,1])box(group,.16,1.1,.16,m.wood,s*1.3,.02,-8-i*.58)}
  boat(group,14,-39);boat(group,-16,-52);props.Boat=boat(group,0,-17);props.Nets=net(group,-4,-5);props.Rope=new T.Group();props.Rope.position.set(-3,0,-9);group.add(props.Rope);const ropeMat=m.linen;for(let i=0;i<4;i++){const coil=mesh(props.Rope,new T.TorusGeometry(.38+i*.09,.032,7,32),ropeMat,0,.08+i*.025,0);coil.rotation.x=Math.PI/2}tube(props.Rope,[[.6,.1,0],[1.0,.08,-.5],[1.4,.06,-1.2]],.035,ropeMat);
